@@ -1,0 +1,162 @@
+// Avignon intra-muros town houses — GeoPro3D rule file, v0.2
+//
+// Per-building attributes (IGN BD TOPO, or fitted to LiDAR HD): eave, rise, pitch, floors, usage.
+// Per-facade attributes (street-view perception, see geopro3d.perceive.to_rule_attrs) override
+// the defaults below on that wall only: floors, n_bays + bay_w, ground_type, n_shops, n_doors,
+// shutters, shutter_color, wall_color, mat (wall material), awning. Quantities that depend on them are computed inside the
+// rules (set(...)), not as attr defaults, because attr defaults are evaluated once per building.
+
+attr eave   = 10
+attr rise   = 1.5
+attr pitch  = 17
+attr floors = 3
+attr usage  = "Résidentiel"
+
+// ---- appearance, rolled once per building (deterministic per building id)
+attr wall_color    = pick("#e3c9a1", "#d8b98f", "#ead7b5", "#cfa77c", "#e6d0ae", "#c9a27e", "#efe3cc", "#dcc3a0")
+attr shutter_color = pick("#6f8f72", "#5d7c8a", "#a9b5a0", "#8a9ba3", "#7a5b45", "#d6d0c2", "#9aa58c")
+attr roof_color    = pick("#b5603c", "#a8573a", "#bf6e48", "#9c5236")
+attr door_color    = pick("#5b4636", "#3f4a4c", "#6d5a43", "#4c5b4e")
+attr fascia_color  = pick("#3d4446", "#6b2e2a", "#2f4a3c", "#d9d2c4")
+attr stone_color   = "#cdbb9c"
+attr awning_color  = pick("#7a2a26", "#2f4a3c", "#b9a27c", "#3d4446", "#8a4b2a")
+
+// ---- render material class (realistic mode only; the analysis model ignores it)
+// wall | wall_stone | stone | roof | glass | painted_wood | wood | metal | fabric
+// Unobserved walls: stone ashlar with the street's observed frequency (65 of 71 accepted views on
+// Rue des Fourbisseurs, 2026-12-09), else render. Observed facades set it (perceive.to_rule_attrs).
+attr mat = iff(rand() < 0.92, "wall_stone", "wall")
+
+// ---- facade composition defaults (procedural unless observed)
+attr shop        = usage == "Commercial et services"
+attr ground_type = iff(shop, "shopfront", "door")   // shopfront | door | shop_and_door | garage | blank
+attr n_shops     = 0          // 0: as many ~4.5 m shop bays as fit
+attr n_doors     = 1
+attr n_bays      = 0          // 0: as many bays of bay_w as fit
+attr bay_w       = 3.0
+attr shutters    = "auto"     // auto | open | closed | mixed | none
+attr level       = "upper"    // set to "ground" on everything the ground storey produces (read by describe_model)
+// fabric awning over each shop bay: observed per facade; unobserved shops use the street frequency
+// (7 of 56 accepted shop views on Rue des Fourbisseurs, 2026-12-09)
+attr awning      = shop and rand() < 0.125
+attr cornice_h   = 0.45
+
+// ---- physical constraints: an opening needs free space in front of it and a room behind it (m).
+// In an acute inner corner the two walls come closer than min_clear and a window on each would
+// collide; at a wedge tip the building is thinner than min_depth. Such bays stay plain wall.
+// clearance() and depth() measure the current shape's surroundings (engine occlusion queries).
+attr min_clear   = 1.0
+attr min_depth   = 1.0
+// The ground floor stands on the street in front of it, not on the lowest point around the
+// building: below the street line is a stone socle (ground() = street height above the current
+// shape's bottom, engine query). On a sloping street each ground-floor bay is lifted onto the
+// street under it, so no door or shopfront is buried; steps under step_tol are ignored.
+attr step_tol    = 0.15
+// A storey is 2.5-4.5 m high whatever the floor count says (IGN BD TOPO lists 13-20 m buildings
+// with 1-2 storeys): the upper-floor count is floors - 1, raised to ceil(height / max_storey) and
+// capped at floor(height / min_storey); an observed facade's floor count still wins within that range.
+attr min_storey  = 2.5
+attr max_storey  = 4.5
+
+Lot    --> color(wall_color) extrude(eave) Mass
+Mass   --> comp(f) { street: Facade | side: Facade | party: Blind | top: Roof | bottom: NIL }
+Roof   --> roofHip(pitch, rise) set(mat, "roof") color(roof_color) label("roof")   // gables keep mat "wall"
+
+// ---- facade: ground floor, repeated upper floors, génoise cornice
+Facade --> color(wall_color)
+           set(gh, min(eave * 0.45, iff(ground_type == "door" or ground_type == "blank", 3.4, 4.2)))
+           OnStreet
+OnStreet   --> case ground() > scope.sy - gh - cornice_h: Wall          // the street is above (almost) all of it
+               case ground() > step_tol: split(y) { ground(): Socle | ~1: FacadeBody }
+               else: FacadeBody
+Socle      --> color(stone_color) set(mat, "stone")
+FacadeBody --> case scope.sx < 2.2: Blind
+               case scope.sy < gh + cornice_h + min_storey: split(y) { ~1: GroundStorey | cornice_h: Cornice }
+               else: split(y) { gh: GroundStorey | { ~((scope.sy - gh - cornice_h) / max(1, min(max(floors - 1, ceil((scope.sy - gh - cornice_h) / max_storey)), floor((scope.sy - gh - cornice_h) / min_storey)))): Floor }* | cornice_h: Cornice }
+
+Floor  --> case scope.sx < 3.4 and n_bays == 0:
+               split(x) { ~1: Wall | 1.0: split(y) { ~0.9: SillWall | min(1.6, scope.sy * 0.58): Window | ~0.5: Wall } | ~1: Wall }
+           else: split(x) { ~0.5: Wall | { ~bay_w: Bay }* | ~0.5: Wall }
+
+Bay    --> case clearance() < min_clear or depth() < min_depth: Wall
+           case shutters == "none":
+               split(x) { ~1: Wall | min(1.0, scope.sx * 0.6): split(y) { ~0.9: SillWall | min(1.6, scope.sy * 0.58): Window | ~0.5: Wall } | ~1: Wall }
+           case rand() < iff(shutters == "closed", 0.9, iff(shutters == "mixed", 0.4, iff(shutters == "open", 0.0, 0.2))):
+               split(x) { ~1: Wall | min(1.0, scope.sx * 0.6): split(y) { ~0.9: Wall | min(1.6, scope.sy * 0.58): ShutterClosed | ~0.5: Wall } | ~1: Wall }
+           case scope.sx < 2.2:      // too narrow for open shutters beside the window
+               split(x) { ~1: Wall | min(1.0, scope.sx * 0.6): split(y) { ~0.9: SillWall | min(1.6, scope.sy * 0.58): Window | ~0.5: Wall } | ~1: Wall }
+           else:
+               split(x) { ~1: Wall
+                        | 0.5: split(y) { ~0.9: Wall | min(1.6, scope.sy * 0.58): Shutter | ~0.5: Wall }
+                        | 1.0: split(y) { ~0.9: SillWall | min(1.6, scope.sy * 0.58): Window  | ~0.5: Wall }
+                        | 0.5: split(y) { ~0.9: Wall | min(1.6, scope.sy * 0.58): Shutter | ~0.5: Wall }
+                        | ~1: Wall }
+
+Window        --> case clearance() < min_clear or depth() < min_depth: Wall
+                  else: extrude(-0.22) comp(f) { side: Reveal | bottom: GlassUnit | top: NIL }
+// Frame and sill are unlabelled detail (render classes only): the glazing stays ONE "window" element.
+// ponytail: no centre mullion, it would split the glazing into two window elements.
+GlassUnit     --> split(x) { 0.07: Frame | ~1: split(y) { 0.07: Frame | ~1: Glass | 0.07: Frame } | 0.07: Frame }
+Frame         --> extrude(0.05) set(mat, "painted_wood") color("#e9e5dc")
+SillWall      --> split(y) { ~1: Wall | 0.07: Sill }
+Sill          --> extrude(0.06) set(mat, "stone") color(stone_color)
+Glass         --> color("#2c3539") set(rough, 0.15) set(mat, "glass") label("window") report(state, "open")
+Shutter       --> extrude(0.05) set(mat, "painted_wood") color(shutter_color) label("shutter")
+ShutterClosed --> extrude(-0.12) comp(f) { side: Reveal | bottom: ShutterLeaf | top: NIL }
+ShutterLeaf   --> set(mat, "painted_wood") color(shutter_color) label("window") report(state, "shuttered")
+
+// ---- ground floor
+// the tag lets the model be read back per storey: a socle on a sloping street lifts ground-floor
+// windows above gh, so height alone cannot tell them from first-floor windows
+GroundStorey --> set(level, "ground") Ground
+Ground --> case scope.sx < 2.6: split(x) { ~1: Wall | 1.2: Door | ~0.3: Wall }
+           case ground_type == "blank": Wall
+           case ground_type == "garage": split(x) { ~1: Wall | min(3.0, scope.sx - 1.0): Garage | ~1: Wall }
+           case ground_type == "shop_and_door":
+               split(x) { ~0.6: Pier | { ~iff(n_shops > 0, (scope.sx - 2.3) / max(n_shops, 1) - 0.6, 4.5): ShopBay | 0.6: Pier }* | 1.4: Door | ~0.3: Wall }
+           case ground_type == "shopfront" and (face == "street" or n_shops > 0):
+               split(x) { ~0.6: Pier | { ~iff(n_shops > 0, (scope.sx - 0.6) / max(n_shops, 1) - 0.6, 4.5): ShopBay | 0.6: Pier }* }
+           else: GroundDoors
+
+GroundDoors --> case n_doors <= 0: split(x) { ~0.6: Wall | { ~bay_w: GroundBay }* | ~0.6: Wall }
+                case n_doors >= 2 and scope.sx > 5.5:
+                    split(x) { ~0.6: Wall | 1.3: Door | { ~bay_w: GroundBay }* | 1.3: Door | ~0.6: Wall }
+                else: split(x) { ~0.8: Wall | 1.3: Door | { ~bay_w: GroundBay }* | ~0.6: Wall }
+
+GroundBay --> case clearance() < min_clear or depth() < min_depth: Wall
+              case ground("high") > step_tol: split(y) { ground("high"): Socle | ~1: GroundBay }
+              case scope.sy < 2.0: Wall
+              else: split(x) { ~1: Wall | 1.1: split(y) { ~1.1: SillWall | min(1.5, scope.sy * 0.45): Window | ~0.7: Wall } | ~1: Wall }
+
+Door      --> case clearance() < min_clear or depth() < min_depth: Wall
+              case ground("high") > step_tol: split(y) { ground("high"): Socle | ~1: Door }
+              case scope.sy < 2.3: Wall
+              else: split(y) { min(2.5, scope.sy - 0.3): DoorLeaf | ~1: Wall }
+DoorLeaf  --> extrude(-0.25) comp(f) { side: Reveal | bottom: DoorPanel | top: NIL }
+DoorPanel --> color(door_color) set(rough, 0.6) set(mat, "wood") label("entrance")
+
+Garage     --> case clearance() < min_clear or depth() < min_depth: Wall
+               case ground("high") > step_tol: split(y) { ground("high"): Socle | ~1: Garage }
+               case scope.sy < 2.4: Wall
+               else: split(y) { min(2.6, scope.sy - 0.3): GarageLeaf | ~1: Wall }
+GarageLeaf --> extrude(-0.2) comp(f) { side: Reveal | bottom: GarageDoor | top: NIL }
+GarageDoor --> color("#6b6b66") set(mat, "metal") label("garage")
+
+ShopBay   --> case clearance() < min_clear or depth() < min_depth: Wall
+              case ground("high") > step_tol: split(y) { ground("high"): Socle | ~1: ShopBay }
+              case scope.sy < 2.6: Wall
+              else: split(y) { min(3.0, scope.sy - 0.5): Shopfront | ~1: Fascia }
+Shopfront --> extrude(-0.3) comp(f) { side: Reveal | bottom: ShopGlass | top: NIL }
+ShopGlass --> split(y) { 0.4: Plinth | ~1: split(x) { 0.09: ShopFrame | ~1: split(y) { ~1: Glazing | 0.09: ShopFrame } | 0.09: ShopFrame } }
+ShopFrame --> extrude(0.04) set(mat, "painted_wood") color(fascia_color)
+Glazing   --> color("#26303a") set(rough, 0.1) set(mat, "glass") label("shopfront")
+Plinth    --> color("#5f574f") set(mat, "stone")
+Fascia    --> case awning: FasciaBoard AwningZone
+              else: FasciaBoard
+FasciaBoard --> extrude(0.06) set(mat, "painted_wood") color(fascia_color) label("signage")
+AwningZone  --> split(y) { min(0.8, scope.sy): Awning | ~1: NIL }
+Awning      --> extrude(1.1) i("awning.obj") set(mat, "fabric") color(awning_color) label("awning")
+Pier      --> color(stone_color) set(mat, "stone")
+
+// ---- génoise: three stepped courses of roof tiles under the eaves
+Cornice --> set(mat, "roof") split(y) { '0.33: extrude(0.12) | '0.33: extrude(0.24) | ~1: extrude(0.36) color(roof_color) }

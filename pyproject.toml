@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geopro3d"
+version = "0.1.0"
+description = "Semantic, rule-based 3D city models from open data: footprints, roads, LiDAR and street photos, with per-element tables for urban analysis"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Yalin Yang", email = "yy00021@mail.wvu.edu" }]
+keywords = ["3d-city-model", "procedural-modeling", "shape-grammar", "lidar", "openstreetmap",
+            "vision-language-model", "facade", "flood", "walkability", "geospatial"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "numpy>=1.24", "scipy>=1.10", "shapely>=2.1", "lark>=1.1", "trimesh>=4.0", "pyproj>=3.4",
+    "geopandas>=0.14", "rasterio>=1.3", "matplotlib>=3.7", "jsonschema>=4.0", "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+voxcity = ["voxcity>=1.9"]          # geopro3d.voxel.to_voxcity (tested with 1.9.0)
+test = ["pytest>=7"]
+
+[project.urls]
+homepage = "https://github.com/gisyaliny/geopro3d"
+bugs = "https://github.com/gisyaliny/geopro3d/issues"
+changelog = "https://github.com/gisyaliny/geopro3d/blob/main/CHANGELOG.md"
+quickstart = "https://colab.research.google.com/github/gisyaliny/geopro3d/blob/main/docs/examples/demo_quickstart.ipynb"
+case-study = "https://gisyaliny.github.io/wvu_3d_campus/"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+geopro3d = ["gpr/*", "assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

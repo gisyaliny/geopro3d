@@ -1,0 +1,12 @@
+# Shop awning, unit box: x along the facade, y up, z out of the wall (geopro3d/gpr/avignon.gpr `Awning`).
+# Sloped canvas from the wall top (y=1, z=0) to the front (y=0.3, z=1), then a valance down to y=0.
+v 0 1 0
+v 1 1 0
+v 1 0.3 1
+v 0 0.3 1
+v 1 0 1
+v 0 0 1
+f 1 4 3 2
+f 4 6 5 3
+f 1 6 4
+f 2 3 5
