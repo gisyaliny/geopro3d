@@ -90,10 +90,18 @@ builds it end to end, with no downloads.
 | Case | What it shows | Data |
 |---|---|---|
 | [Quickstart notebook](docs/examples/demo_quickstart.ipynb) ([Colab](https://colab.research.google.com/github/gisyaliny/geopro3d/blob/main/docs/examples/demo_quickstart.ipynb)) | Inputs, `Site`, `build`, the element table | synthetic, offline |
-| [`examples/riverside_case.py`](examples/riverside_case.py) | Model, then flood exposure per building and door, then slope-aware walking time to a bus stop | synthetic, offline |
+| [Riverside notebook](docs/examples/demo_riverside.ipynb) ([Colab](https://colab.research.google.com/github/gisyaliny/geopro3d/blob/main/docs/examples/demo_riverside.ipynb)) | Model, flood exposure per building and door, slope-aware walking time to a bus stop; each result painted on the 3D model | synthetic, offline |
+| [`examples/riverside_case.py`](examples/riverside_case.py) | The riverside case as a script (also run by CI) | synthetic, offline |
 | [WVU downtown campus](https://github.com/gisyaliny/wvu_3d_campus) ([explorer](https://gisyaliny.github.io/wvu_3d_campus/), [method page](https://gisyaliny.github.io/wvu_3d_campus/how-it-works.html)) | The full pipeline on real open data: LiDAR building parts and roofs, photo-read storeys and window spacing, trees, land cover, street furniture, crossings, flood comparison with FEMA, walking access | OSM, USGS 3DEP, NAIP, Mapillary, FEMA NFHL |
 
-Run the riverside case:
+<p align="center">
+  <img src="https://raw.githubusercontent.com/gisyaliny/geopro3d/main/images/riverside_flood_3d.png" alt="Buildings coloured by flood exposure" width="420">
+  <img src="https://raw.githubusercontent.com/gisyaliny/geopro3d/main/images/riverside_walk_3d.png" alt="Buildings coloured by walking time" width="420"><br>
+  <sub>Riverside notebook, interactive in Jupyter and Colab. Left: water level at which the first door gets wet
+  (red &lt; 1 m, orange 1–3 m, yellow 3–6 m, grey dry). Right: walking time to the bus stop (purple longest).</sub>
+</p>
+
+Run the riverside case as a script:
 
 ```sh
 python examples/riverside_case.py      # writes ./riverside_case/out/{model,flood,walk}
@@ -194,6 +202,18 @@ wk = walk.build(site)                                               # out/walk/:
 from geopro3d.voxel import to_voxcity                               # pip install "geopro3d[voxcity]"
 vc = to_voxcity(site, res=1.0)
 ```
+
+### 5. Look at the model in 3D
+
+```python
+from geopro3d.export import preview
+preview("my_site/out/model/site.glb").show()                       # interactive in Jupyter / Colab
+preview("my_site/out/model/site.glb", {"b12": "#c0392b"}).show()   # paint buildings by any per-building value
+```
+
+`preview` uses trimesh's notebook viewer (three.js), so nothing extra needs installing. The colours come from
+the rules (no textures). Each view embeds the whole mesh in the notebook, which works well for a block of a few
+dozen buildings and becomes slow above about 200k triangles; for a district, open the GLB in Blender or a web viewer.
 
 ## Outputs
 

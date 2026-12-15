@@ -41,6 +41,35 @@ def write_glb(leaves, path, origin, extra_meshes=()):
     scene.export(path)
 
 
+RECOLOUR = ("wall", "stone", "roof")      # materials a building colour replaces; glass, doors, shutters keep theirs
+
+
+def preview(glb, colors: dict | None = None, ground: str = "#8c8c84", tilt: float = 45.0, turn: float = -30.0):
+    """A built GLB as a trimesh.Scene for a quick look: `preview(path).show()` is an interactive three.js view
+    in Jupyter and Google Colab (no textures; rule colours).
+
+    colors: {building id: "#rrggbb"} paints that building's walls and roofs, e.g. by an analysis result;
+    buildings not in the dict turn light grey so the coloured ones stand out. Node names are
+    "lot|colour|material" (write_glb); a LiDAR part "id/..." counts as building "id".
+    tilt, turn: camera angles in degrees (down from horizontal, around the vertical). The notebook viewer
+    lights the scene from the camera, so a side view leaves the ground dark; the default is an oblique aerial.
+    Each show() embeds the whole mesh in the notebook: fine for a block, slow for a district (> ~200k triangles).
+    """
+    scene = trimesh.load(glb, force="scene")
+    for name, geom in scene.geometry.items():
+        if name == "terrain":
+            hexc = ground
+        elif colors is not None and name.count("|") == 2 and name.split("|")[2].startswith(RECOLOUR):
+            hexc = colors.get(name.split("|")[0].split("/")[0], "#e4e4e4")
+        else:
+            continue
+        geom.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(
+            baseColorFactor=_rgba(hexc), metallicFactor=0.0, roughnessFactor=0.9, doubleSided=True))
+    scene.set_camera(angles=(-np.radians(tilt), np.radians(turn), 0), distance=0.9 * float(np.linalg.norm(scene.extents)),
+                     center=scene.bounds.mean(axis=0))
+    return scene
+
+
 def _add(scene, V, F, origin, color, rough, name):
     m = trimesh.Trimesh((V - origin) @ Z_UP_TO_Y_UP.T, F, process=True)
     m.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(

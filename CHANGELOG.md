@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (2026-12-15)
+
+- `geopro3d.export.preview`: interactive 3D view of a built model in Jupyter and Google Colab, with buildings
+  optionally painted by a per-building value (flood level, walking time, ...).
+- New notebook `docs/examples/demo_riverside.ipynb`: model, flood exposure and walking time, each shown in 3D.
+- Quickstart notebook shows the model in 3D.
+
 ## 0.1.0 (2026-12-15)
 
 First public release.
