@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use GeoPro3D, please cite it as below."
+title: "GeoPro3D: semantic, rule-based 3D city models from open data"
+type: software
+authors:
+  - family-names: Yang
+    given-names: Yalin
+    affiliation: West Virginia University
+version: 0.1.2
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/gisyaliny/geopro3d"
+abstract: >-
+  Python library that builds semantic 3D city models from open data (building
+  footprints, roads, LiDAR, street-level photos). Geometry comes from rule
+  files; a vision-language model only reads facade parameters as JSON. Every
+  window, door and shopfront is a labelled element in a table for flood,
+  accessibility and facility analysis.
+keywords:
+  - 3D city model
+  - procedural modeling
+  - shape grammar
+  - LiDAR
+  - vision-language model
+  - geospatial

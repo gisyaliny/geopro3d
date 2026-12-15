@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 (2026-12-15)
+
+- New rule file `gpr/us_campus.gpr` (US campus and downtown style, used for the WVU case).
+- `docs/gpr.md`: syntax guide for GPR rule files.
+- New notebook `docs/examples/demo_vlm_facades.ipynb`: the VLM facade step on Avignon street photos, from the
+  recorded answers to facades before and after, with sample data in `docs/examples/data/fourbisseurs/`.
+
 ## 0.1.1 (2026-12-15)
 
 - `geopro3d.export.preview`: interactive 3D view of a built model in Jupyter and Google Colab, with buildings

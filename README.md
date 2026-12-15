@@ -91,6 +91,7 @@ builds it end to end, with no downloads.
 |---|---|---|
 | [Quickstart notebook](docs/examples/demo_quickstart.ipynb) ([Colab](https://colab.research.google.com/github/gisyaliny/geopro3d/blob/main/docs/examples/demo_quickstart.ipynb)) | Inputs, `Site`, `build`, the element table | synthetic, offline |
 | [Riverside notebook](docs/examples/demo_riverside.ipynb) ([Colab](https://colab.research.google.com/github/gisyaliny/geopro3d/blob/main/docs/examples/demo_riverside.ipynb)) | Model, flood exposure per building and door, slope-aware walking time to a bus stop; each result painted on the 3D model | synthetic, offline |
+| [Facades from street photos](docs/examples/demo_vlm_facades.ipynb) ([Colab](https://colab.research.google.com/github/gisyaliny/geopro3d/blob/main/docs/examples/demo_vlm_facades.ipynb)) | The VLM step on nine Avignon town houses: photo crops, the model's JSON answers, checks and consensus, rule attributes, facades before and after in 2D and 3D. Replays recorded answers, so no model server is needed | IGN BD TOPO and LiDAR HD, Panoramax photos (2.5 MB in this repository) |
 | [`examples/riverside_case.py`](examples/riverside_case.py) | The riverside case as a script (also run by CI) | synthetic, offline |
 | [WVU downtown campus](https://github.com/gisyaliny/wvu_3d_campus) ([explorer](https://gisyaliny.github.io/wvu_3d_campus/), [method page](https://gisyaliny.github.io/wvu_3d_campus/how-it-works.html)) | The full pipeline on real open data: LiDAR building parts and roofs, photo-read storeys and window spacing, trees, land cover, street furniture, crossings, flood comparison with FEMA, walking access | OSM, USGS 3DEP, NAIP, Mapillary, FEMA NFHL |
 
@@ -144,7 +145,7 @@ model: {'footprints': 6, 'lots': 6, 'elements': {'roof': 6, 'entrance': 19, 'win
 
 ```python
 from pathlib import Path
-from geopro3d.site import Site, DEFAULT_RULES
+from geopro3d.site import Site, DEFAULT_RULES, GPR
 
 site = Site(
     data=Path("my_site/data"),        # buildings.json, roads.json, terrain.tif (+ surface.tif for LiDAR use)
@@ -152,13 +153,17 @@ site = Site(
     crs="EPSG:26917",
     attrs_fn=my_attrs,                # footprint properties -> rule attributes; return None to skip
     id_field="id",
-    rules=DEFAULT_RULES,              # the bundled grammar; pass your own .gpr file
+    rules=DEFAULT_RULES,              # avignon.gpr; or GPR / "us_campus.gpr", or your own .gpr file
     lidar=my_lidar,                   # optional: () -> (x, y, z, class) arrays in the site CRS
 )
 ```
 
 The rule attributes `attrs_fn` can return include `eave` (m above ground, or absolute with `base_z`), `floors` and
-`usage`. The bundled grammar is in [`src/geopro3d/gpr/avignon.gpr`](src/geopro3d/gpr/avignon.gpr).
+`usage`.
+
+Two rule files ship with the package. [`avignon.gpr`](src/geopro3d/gpr/avignon.gpr) (the default) builds French
+town houses. [`us_campus.gpr`](src/geopro3d/gpr/us_campus.gpr) builds US campus and downtown buildings and is the
+one used for WVU. To write your own, see the GPR syntax guide in [docs/gpr.md](docs/gpr.md).
 
 ### 2. Build the model
 
@@ -190,7 +195,8 @@ vlm = VLM(url="http://localhost:8080", model="your-vlm", cache_dir="my_site/vlm_
 ```
 
 `geopro3d.harness.run_street` selects photos for each facade, asks the VLM, checks the answers against the model
-(for example the storey count), and writes per-facade rule attributes. The WVU case shows the full call.
+(for example the storey count), and writes per-facade rule attributes. The
+[facades notebook](docs/examples/demo_vlm_facades.ipynb) walks through each step on recorded answers.
 
 ### 4. Analyse
 
@@ -232,13 +238,18 @@ dozen buildings and becomes slow above about 200k triangles; for a district, ope
 - The flood layer is a still water level connected to the river. It is not a hydrodynamic simulation: it has no
   flow, timing, rainfall or drainage.
 - Walking times do not model kerbs, waits at crossings, sidewalk gaps or building entrances.
-- The bundled grammar was written for Avignon and adapted for WVU. Other building styles need rule changes.
+- Two rule files are bundled: Avignon town houses and a US campus variant. Other building styles need rule
+  changes ([docs/gpr.md](docs/gpr.md)).
 
 ## Data sources and licences
 
 GeoPro3D downloads nothing by itself. Your inputs keep their own licences. For example, OpenStreetMap data is
 ODbL (keep the attribution), Mapillary imagery is CC BY-SA 4.0, and USGS 3DEP and FEMA NFHL data are public domain.
 The US sign meshes in `geopro3d/assets/` are derived from a CC0 model (Blend Swap 18929).
+The sample data in [`docs/examples/data/fourbisseurs/`](docs/examples/data/fourbisseurs/) is not MIT-licensed;
+its own licences apply:
+- footprints, roads and terrain: IGN BD TOPO and LiDAR HD, Licence Ouverte 2.0;
+- photo crops: Panoramax, CC BY-SA 4.0, by JLZIMMERMANN.
 
 ## Citation
 

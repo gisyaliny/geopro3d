@@ -1,0 +1,437 @@
+{
+ "street": "R DES FOURBISSEURS",
+ "crs": "EPSG:2154",
+ "rules": "avignon.gpr",
+ "vlm": {
+  "model": "qwen3.8-flash-next-q6 (llama.cpp, temperature 0, seed 17)",
+  "prompt": "geopro3d.perceive.FACADE_PROMPT",
+  "schema": "geopro3d.perceive.FACADE_SCHEMA"
+ },
+ "sources": {
+  "lots, roads, terrain": "IGN BD TOPO and LiDAR HD, Licence Ouverte 2.0 (Etalab)",
+  "crops": "Panoramax street photos, CC BY-SA 4.0 (author per view)"
+ },
+ "facades": [
+  {
+   "id": "BATIMENT0000000297744755/f0.1",
+   "status": "consensus",
+   "views": [
+    {
+     "photo": "575e3e72-93cc-4017-877f-1e6cc6afa0d6",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2018-09-07",
+     "crop": "BATIMENT0000000297744755_f0.1__575e3e72-93cc-4017-877f-1e6cc6afa0d6.jpg",
+     "observation": {
+      "target_visible": true,
+      "roofline_visible": false,
+      "floors": 4,
+      "bays": 3,
+      "ground_floor": "shop_and_door",
+      "shopfronts": 2,
+      "doors": 1,
+      "shutters": "open",
+      "shutter_color": "white",
+      "wall_color": "cream",
+      "wall_material": "stone",
+      "balconies": 0,
+      "awning": false,
+      "confidence": 0.95
+     }
+    },
+    {
+     "photo": "9958387a-74aa-44ac-83a7-1f0e3a9f8213",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2018-01-02",
+     "crop": "BATIMENT0000000297744755_f0.1__9958387a-74aa-44ac-83a7-1f0e3a9f8213.jpg",
+     "observation": {
+      "target_visible": true,
+      "roofline_visible": false,
+      "floors": 2,
+      "bays": 2,
+      "ground_floor": "shopfront",
+      "shopfronts": 1,
+      "doors": 0,
+      "shutters": "closed",
+      "shutter_color": "grey",
+      "wall_color": "grey",
+      "wall_material": "stone",
+      "balconies": 0,
+      "awning": true,
+      "confidence": 0.8
+     }
+    },
+    {
+     "photo": "4cc7e5be-04ab-436f-aa14-fad2390ae4ef",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2018-01-02",
+     "crop": "BATIMENT0000000297744755_f0.1__4cc7e5be-04ab-436f-aa14-fad2390ae4ef.jpg",
+     "observation": {
+      "target_visible": false,
+      "roofline_visible": false,
+      "floors": 0,
+      "bays": 0,
+      "ground_floor": "not_visible",
+      "shopfronts": 0,
+      "doors": 0,
+      "shutters": "not_visible",
+      "shutter_color": "none",
+      "wall_color": "white",
+      "wall_material": "stone",
+      "balconies": 0,
+      "awning": false,
+      "confidence": 0.95
+     }
+    }
+   ]
+  },
+  {
+   "id": "BATIMENT0000000297744756/f0.2",
+   "status": "consensus",
+   "views": [
+    {
+     "photo": "575e3e72-93cc-4017-877f-1e6cc6afa0d6",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2018-09-07",
+     "crop": "BATIMENT0000000297744756_f0.2__575e3e72-93cc-4017-877f-1e6cc6afa0d6.jpg",
+     "observation": {
+      "target_visible": true,
+      "roofline_visible": true,
+      "floors": 4,
+      "bays": 4,
+      "ground_floor": "shop_and_door",
+      "shopfronts": 1,
+      "doors": 1,
+      "shutters": "open",
+      "shutter_color": "white",
+      "wall_color": "grey",
+      "wall_material": "stone",
+      "balconies": 1,
+      "awning": false,
+      "confidence": 0.95
+     }
+    },
+    {
+     "photo": "ddb3bd5a-cfdd-4d65-98d8-a98acaef616c",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2018-01-02",
+     "crop": "BATIMENT0000000297744756_f0.2__ddb3bd5a-cfdd-4d65-98d8-a98acaef616c.jpg",
+     "observation": {
+      "target_visible": true,
+      "roofline_visible": false,
+      "floors": 3,
+      "bays": 1,
+      "ground_floor": "shopfront",
+      "shopfronts": 1,
+      "doors": 0,
+      "shutters": "closed",
+      "shutter_color": "white",
+      "wall_color": "beige",
+      "wall_material": "stone",
+      "balconies": 1,
+      "awning": true,
+      "confidence": 0.85
+     }
+    }
+   ]
+  },
+  {
+   "id": "BATIMENT0000000297744757/f0.1",
+   "status": "consensus",
+   "views": [
+    {
+     "photo": "65e49f14-605e-491a-aee7-18b6e3e91096",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2020-07-01",
+     "crop": "BATIMENT0000000297744757_f0.1__65e49f14-605e-491a-aee7-18b6e3e91096.jpg",
+     "observation": {
+      "target_visible": false,
+      "roofline_visible": false,
+      "floors": 0,
+      "bays": 0,
+      "ground_floor": "not_visible",
+      "shopfronts": 0,
+      "doors": 0,
+      "shutters": "not_visible",
+      "shutter_color": "none",
+      "wall_color": "white",
+      "wall_material": "stone",
+      "balconies": 0,
+      "awning": false,
+      "confidence": 0.95
+     }
+    },
+    {
+     "photo": "0cdbd8d7-0268-4548-811b-71b870816590",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2020-07-01",
+     "crop": "BATIMENT0000000297744757_f0.1__0cdbd8d7-0268-4548-811b-71b870816590.jpg",
+     "observation": {
+      "target_visible": true,
+      "roofline_visible": false,
+      "floors": 1,
+      "bays": 0,
+      "ground_floor": "shopfront",
+      "shopfronts": 1,
+      "doors": 0,
+      "shutters": "not_visible",
+      "shutter_color": "none",
+      "wall_color": "beige",
+      "wall_material": "stone",
+      "balconies": 0,
+      "awning": false,
+      "confidence": 0.95
+     }
+    },
+    {
+     "photo": "1aa444bb-adeb-4ae5-97a4-065a809d6c03",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2020-07-01",
+     "crop": "BATIMENT0000000297744757_f0.1__1aa444bb-adeb-4ae5-97a4-065a809d6c03.jpg",
+     "observation": {
+      "target_visible": true,
+      "roofline_visible": false,
+      "floors": 3,
+      "bays": 2,
+      "ground_floor": "shopfront",
+      "shopfronts": 1,
+      "doors": 0,
+      "shutters": "open",
+      "shutter_color": "white",
+      "wall_color": "cream",
+      "wall_material": "stone",
+      "balconies": 0,
+      "awning": false,
+      "confidence": 0.95
+     }
+    }
+   ]
+  },
+  {
+   "id": "BATIMENT0000000297744758/f0.1",
+   "status": "consensus",
+   "views": [
+    {
+     "photo": "e95d9afd-c5c5-48c6-b32e-b8887dac7ff5",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2025-03-24",
+     "crop": "BATIMENT0000000297744758_f0.1__e95d9afd-c5c5-48c6-b32e-b8887dac7ff5.jpg",
+     "observation": {
+      "target_visible": true,
+      "roofline_visible": false,
+      "floors": 2,
+      "bays": 2,
+      "ground_floor": "door",
+      "shopfronts": 0,
+      "doors": 1,
+      "shutters": "none",
+      "shutter_color": "none",
+      "wall_color": "cream",
+      "wall_material": "stone",
+      "balconies": 0,
+      "awning": false,
+      "confidence": 0.95
+     }
+    },
+    {
+     "photo": "575e3e72-93cc-4017-877f-1e6cc6afa0d6",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2018-09-07",
+     "crop": "BATIMENT0000000297744758_f0.1__575e3e72-93cc-4017-877f-1e6cc6afa0d6.jpg",
+     "observation": {
+      "target_visible": true,
+      "roofline_visible": false,
+      "floors": 1,
+      "bays": 0,
+      "ground_floor": "door",
+      "shopfronts": 0,
+      "doors": 1,
+      "shutters": "not_visible",
+      "shutter_color": "none",
+      "wall_color": "beige",
+      "wall_material": "stone",
+      "balconies": 0,
+      "awning": false,
+      "confidence": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "id": "BATIMENT0000000297744759/f0.2",
+   "status": "single_view",
+   "views": [
+    {
+     "photo": "9d2c6d0d-17bc-425f-ab22-52327d9ad3be",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2019-06-24",
+     "crop": "BATIMENT0000000297744759_f0.2__9d2c6d0d-17bc-425f-ab22-52327d9ad3be.jpg",
+     "observation": {
+      "target_visible": true,
+      "roofline_visible": false,
+      "floors": 2,
+      "bays": 1,
+      "ground_floor": "shopfront",
+      "shopfronts": 1,
+      "doors": 0,
+      "shutters": "not_visible",
+      "shutter_color": "none",
+      "wall_color": "beige",
+      "wall_material": "render",
+      "balconies": 0,
+      "awning": false,
+      "confidence": 0.95
+     }
+    }
+   ]
+  },
+  {
+   "id": "BATIMENT0000000297744760/f0.1",
+   "status": "single_view",
+   "views": [
+    {
+     "photo": "4a290951-23ec-40c7-8572-4e034cd5ad1d",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2019-06-24",
+     "crop": "BATIMENT0000000297744760_f0.1__4a290951-23ec-40c7-8572-4e034cd5ad1d.jpg",
+     "observation": {
+      "target_visible": true,
+      "roofline_visible": false,
+      "floors": 1,
+      "bays": 0,
+      "ground_floor": "shopfront",
+      "shopfronts": 1,
+      "doors": 0,
+      "shutters": "not_visible",
+      "shutter_color": "none",
+      "wall_color": "cream",
+      "wall_material": "render",
+      "balconies": 0,
+      "awning": false,
+      "confidence": 0.95
+     }
+    }
+   ]
+  },
+  {
+   "id": "BATIMENT0000000297744761/f0.1",
+   "status": "single_view",
+   "views": [
+    {
+     "photo": "d2502acf-52e3-49d5-b9fd-9f4aa3a2c4b3",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2018-01-02",
+     "crop": "BATIMENT0000000297744761_f0.1__d2502acf-52e3-49d5-b9fd-9f4aa3a2c4b3.jpg",
+     "observation": {
+      "target_visible": true,
+      "roofline_visible": false,
+      "floors": 4,
+      "bays": 2,
+      "ground_floor": "shopfront",
+      "shopfronts": 1,
+      "doors": 0,
+      "shutters": "open",
+      "shutter_color": "white",
+      "wall_color": "cream",
+      "wall_material": "stone",
+      "balconies": 0,
+      "awning": false,
+      "confidence": 0.85
+     }
+    }
+   ]
+  },
+  {
+   "id": "BATIMENT0000000297744762/f0.1",
+   "status": "procedural",
+   "views": []
+  },
+  {
+   "id": "BATIMENT0000000297744763/f0.2",
+   "status": "consensus",
+   "views": [
+    {
+     "photo": "0b31ab88-749d-4790-80ca-80c74dde95e4",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2017-04-12",
+     "crop": "BATIMENT0000000297744763_f0.2__0b31ab88-749d-4790-80ca-80c74dde95e4.jpg",
+     "observation": {
+      "target_visible": true,
+      "roofline_visible": false,
+      "floors": 2,
+      "bays": 1,
+      "ground_floor": "shopfront",
+      "shopfronts": 1,
+      "doors": 0,
+      "shutters": "not_visible",
+      "shutter_color": "none",
+      "wall_color": "beige",
+      "wall_material": "stone",
+      "balconies": 0,
+      "awning": false,
+      "confidence": 0.9
+     }
+    },
+    {
+     "photo": "7b2c46b0-a97e-4ba3-9b96-e001e5b129f1",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2017-04-12",
+     "crop": "BATIMENT0000000297744763_f0.2__7b2c46b0-a97e-4ba3-9b96-e001e5b129f1.jpg",
+     "observation": {
+      "target_visible": true,
+      "roofline_visible": false,
+      "floors": 2,
+      "bays": 1,
+      "ground_floor": "shopfront",
+      "shopfronts": 1,
+      "doors": 0,
+      "shutters": "none",
+      "shutter_color": "none",
+      "wall_color": "white",
+      "wall_material": "stone",
+      "balconies": 1,
+      "awning": false,
+      "confidence": 0.9
+     }
+    },
+    {
+     "photo": "ab857da1-4b7a-4fa5-8606-930a30bf4746",
+     "author": "JLZIMMERMANN",
+     "license": "CC-BY-SA-4.0",
+     "date": "2017-04-12",
+     "crop": "BATIMENT0000000297744763_f0.2__ab857da1-4b7a-4fa5-8606-930a30bf4746.jpg",
+     "observation": {
+      "target_visible": true,
+      "roofline_visible": false,
+      "floors": 2,
+      "bays": 2,
+      "ground_floor": "shopfront",
+      "shopfronts": 1,
+      "doors": 0,
+      "shutters": "open",
+      "shutter_color": "white",
+      "wall_color": "beige",
+      "wall_material": "stone",
+      "balconies": 0,
+      "awning": false,
+      "confidence": 0.9
+     }
+    }
+   ]
+  }
+ ]
+}
