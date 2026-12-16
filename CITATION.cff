@@ -6,6 +6,10 @@ authors:
   - family-names: Yang
     given-names: Yalin
     affiliation: West Virginia University
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25258666
+    description: All versions (resolves to the latest)
 version: 0.1.2
 date-released: 2026-12-15
 license: MIT

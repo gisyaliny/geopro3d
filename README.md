@@ -2,6 +2,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/geopro3d.svg)](https://pypi.org/project/geopro3d/)
 [![Python](https://img.shields.io/pypi/pyversions/geopro3d.svg)](https://pypi.org/project/geopro3d/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25258666.svg)](https://doi.org/10.5281/zenodo.25258666)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/gisyaliny/geopro3d/blob/main/LICENSE)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gisyaliny/geopro3d/blob/main/docs/examples/demo_quickstart.ipynb)
 
@@ -253,16 +254,22 @@ its own licences apply:
 
 ## Citation
 
-A manuscript describing GeoPro3D is in preparation. Until it is published, please cite this repository:
+A manuscript describing GeoPro3D is in preparation. Until it is published, please cite the software archive on Zenodo:
 
 ```bibtex
 @software{geopro3d,
   author = {Yang, Yalin},
   title  = {GeoPro3D: semantic, rule-based 3D city models from open data},
+  publisher = {Zenodo},
+  doi    = {10.5281/zenodo.25258666},
   url    = {https://github.com/gisyaliny/geopro3d},
   year   = {2026}
 }
 ```
+
+This DOI covers all versions and resolves to the latest one. To make results reproducible, cite the DOI of the
+version you used, listed on the [Zenodo page](https://doi.org/10.5281/zenodo.25258666); for 0.1.2 it is
+[10.5281/zenodo.25258667](https://doi.org/10.5281/zenodo.25258667).
 
 ## License
 
